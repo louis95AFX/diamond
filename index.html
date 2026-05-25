@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumière Diamonds | Timeless Luxury & High Jewelry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- DESIGN SYSTEM & VARIABLES --- */
+      :root {
+        --primary-black: #0b0b0b;
+        --luxury-dark: #121212;
+        --pure-white: #ffffff;
+        --soft-ivory: #fdfbf7;
+        --champagne-gold: #d4af37;
+        --pale-gold: #f3e5ab;
+        --muted-gold: #aa8c2c;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(212, 175, 55, 0.15);
+        --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.3);
+        --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* --- SMOOTH SCROLLING & RESET --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+        background-color: var(--primary-black);
+        font-size: 16px;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        color: var(--soft-ivory);
+        background-color: var(--primary-black);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand-font {
+        font-family: "Playfair Display", serif;
+        letter-spacing: 1px;
+      }
+
+      /* --- PRELOADER ANIMATION --- */
+      #loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--primary-black);
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: opacity 1s ease;
+      }
+
+      .loader-logo {
+        font-size: 2.5rem;
+        color: var(--champagne-gold);
+        font-weight: 400;
+        margin-bottom: 20px;
+        letter-spacing: 6px;
+        opacity: 0;
+        animation: fadeInBlur 1.5s ease forwards 0.5s;
+      }
+
+      .loader-bar {
+        width: 150px;
+        height: 1px;
+        background: rgba(214, 175, 55, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .loader-progress {
+        position: absolute;
+        width: 0%;
+        height: 100%;
+        background: var(--champagne-gold);
+        animation: progressWidth 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* --- UTILITIES & GLOBAL BUTTONS --- */
+      .btn-luxury {
+        display: inline-block;
+        padding: 14px 36px;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        text-decoration: none;
+        position: relative;
+        transition: var(--transition-smooth);
+        cursor: pointer;
+        border: 1px solid var(--champagne-gold);
+      }
+
+      .btn-gold {
+        background: var(--champagne-gold);
+        color: var(--primary-black);
+        font-weight: 600;
+      }
+
+      .btn-gold:hover {
+        background: transparent;
+        color: var(--champagne-gold);
+        box-shadow: 0 0 15px rgba(214, 175, 55, 0.4);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--soft-ivory);
+      }
+
+      .btn-outline:hover {
+        background: var(--soft-ivory);
+        color: var(--primary-black);
+        border-color: var(--soft-ivory);
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.8rem;
+        font-weight: 400;
+        margin-bottom: 15px;
+        color: var(--soft-ivory);
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        color: var(--champagne-gold);
+        margin-bottom: 60px;
+      }
+
+      /* --- STICKY TRANSPARENT NAVBAR --- */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition-smooth);
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 11, 11, 0.8),
+          rgba(11, 11, 11, 0)
+        );
+      }
+
+      .navbar.scrolled {
+        padding: 15px 5%;
+        background: rgba(11, 11, 11, 0.95);
+        border-bottom: 1px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+      }
+
+      .nav-logo {
+        font-size: 1.8rem;
+        color: var(--soft-ivory);
+        text-decoration: none;
+        letter-spacing: 4px;
+        font-weight: 400;
+      }
+
+      .nav-logo span {
+        color: var(--champagne-gold);
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 35px;
+      }
+
+      .nav-links a {
+        color: var(--soft-ivory);
+        text-decoration: none;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        transition: var(--transition-smooth);
+        opacity: 0.8;
+      }
+
+      .nav-links a:hover {
+        opacity: 1;
+        color: var(--champagne-gold);
+      }
+
+      .nav-icons {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+      }
+
+      .nav-icons i {
+        font-size: 1.1rem;
+        color: var(--soft-ivory);
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        position: relative;
+      }
+
+      .nav-icons i:hover {
+        color: var(--champagne-gold);
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background: var(--champagne-gold);
+        color: var(--primary-black);
+        font-size: 0.65rem;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: 600;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      /* --- CINEMATIC HERO SECTION --- */
+      .hero {
+        height: 100vh;
+        width: 100%;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+        background: radial-gradient(
+          circle at center,
+          #1a1a1a 0%,
+          var(--primary-black) 100%
+        );
+      }
+
+      /* Ambient Video/Image Luxury Placeholder */
+      .hero-video-fallback {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.35;
+        mix-blend-mode: luminosity;
+        pointer-events: none;
+      }
+
+      .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 11, 11, 0.4) 0%,
+          rgba(11, 11, 11, 0.8) 100%
+        );
+        z-index: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        padding: 0 20px;
+      }
+
+      .hero h1 {
+        font-size: 4.5rem;
+        font-weight: 400;
+        margin-bottom: 25px;
+        line-height: 1.2;
+        color: var(--soft-ivory);
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 40px;
+        color: rgba(253, 251, 247, 0.8);
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+      }
+
+      /* Canvas particles style */
+      #particle-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* --- REVEAL ON SCROLL FRAMEWORK --- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1s ease, transform 1s ease;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- CATEGORIES GRID SECTION --- */
+      .categories {
+        padding: 140px 5% 70px;
+        background: var(--primary-black);
+      }
+
+      .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .category-card {
+        position: relative;
+        height: 480px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .category-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .category-card:hover .category-img {
+        transform: scale(1.08);
+      }
+
+      .category-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to top,
+          rgba(11, 11, 11, 0.9) 0%,
+          rgba(11, 11, 11, 0.2) 60%,
+          transparent 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 40px;
+        transition: var(--transition-smooth);
+      }
+
+      .category-card:hover .category-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(11, 11, 11, 0.95) 0%,
+          rgba(11, 11, 11, 0.4) 60%,
+          rgba(214, 175, 55, 0.05) 100%
+        );
+      }
+
+      .category-overlay h3 {
+        font-size: 1.8rem;
+        font-weight: 400;
+        color: var(--soft-ivory);
+        margin-bottom: 8px;
+      }
+
+      .category-overlay span {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--champagne-gold);
+        opacity: 0.8;
+        transform: translateY(10px);
+        transition: var(--transition-smooth);
+      }
+
+      .category-card:hover .category-overlay span {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      /* --- PRODUCT SHOWCASE (LIGHT ELEGANT SECTION) --- */
+      .showcase {
+        padding: 140px 5%;
+        background-color: var(--soft-ivory);
+        color: var(--primary-black);
+      }
+
+      .showcase .section-title {
+        color: var(--primary-black);
+      }
+
+      .filter-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .filter-tab {
+        background: transparent;
+        border: none;
+        font-family: "Poppins", sans-serif;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        cursor: pointer;
+        color: rgba(11, 11, 11, 0.6);
+        padding-bottom: 6px;
+        border-bottom: 1px solid transparent;
+        transition: var(--transition-smooth);
+      }
+
+      .filter-tab.active,
+      .filter-tab:hover {
+        color: var(--primary-black);
+        border-bottom-color: var(--champagne-gold);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+      }
+
+      .product-card {
+        background: var(--pure-white);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+        position: relative;
+        transition: var(--transition-smooth);
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.06);
+        border-color: rgba(214, 175, 55, 0.3);
+      }
+
+      .product-image-container {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        overflow: hidden;
+        background: #fafafa;
+      }
+
+      .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .product-card:hover .product-img {
+        transform: scale(1.06);
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--primary-black);
+        color: var(--champagne-gold);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        padding: 6px 12px;
+        font-weight: 500;
+      }
+
+      .product-actions {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+        opacity: 0;
+        transition: var(--transition-smooth);
+        z-index: 5;
+      }
+
+      .product-card:hover .product-actions {
+        bottom: 20px;
+        opacity: 1;
+      }
+
+      .action-btn {
+        width: 45px;
+        height: 45px;
+        background: var(--primary-black);
+        color: var(--soft-ivory);
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .action-btn:hover {
+        background: var(--champagne-gold);
+        color: var(--primary-black);
+      }
+
+      .product-info {
+        padding: 25px 20px;
+        text-align: center;
+      }
+
+      .product-cat {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #888;
+        margin-bottom: 6px;
+      }
+
+      .product-name {
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--primary-black);
+        margin-bottom: 10px;
+      }
+
+      .product-rating {
+        font-size: 0.75rem;
+        color: var(--champagne-gold);
+        margin-bottom: 10px;
+      }
+
+      .product-price {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--primary-black);
+      }
+
+      /* --- THE BRAND STORY (MUSEUM ETHOS) --- */
+      .brand-story {
+        padding: 140px 5%;
+        background: linear-gradient(
+          to right,
+          var(--luxury-dark) 45%,
+          var(--primary-black) 45%
+        );
+        display: flex;
+        align-items: center;
+        gap: 80px;
+      }
+
+      .story-img-frame {
+        flex: 1;
+        position: relative;
+        padding: 20px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .story-img {
+        width: 100%;
+        height: 550px;
+        object-fit: cover;
+      }
+
+      .story-content {
+        flex: 1.2;
+      }
+
+      .story-content h2 {
+        font-size: 3rem;
+        margin-bottom: 25px;
+        line-height: 1.2;
+      }
+
+      .story-content p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: rgba(253, 251, 247, 0.7);
+        margin-bottom: 30px;
+        font-weight: 300;
+      }
+
+      /* --- DIAMOND EDUCATION (4CS INTERACTIVE) --- */
+      .education {
+        padding: 140px 5%;
+        background-color: var(--primary-black);
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 25px;
+      }
+
+      .edu-card {
+        background: linear-gradient(145deg, #161616 0%, #0d0d0d 100%);
+        border: 1px solid var(--glass-border);
+        padding: 40px 30px;
+        text-align: center;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .edu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--champagne-gold);
+        transform: scaleX(0);
+        transition: var(--transition-smooth);
+      }
+
+      .edu-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .edu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-premium);
+      }
+
+      .edu-icon-wrap {
+        font-size: 2.2rem;
+        color: var(--champagne-gold);
+        margin-bottom: 25px;
+        display: inline-block;
+      }
+
+      .edu-card h3 {
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+      }
+
+      .edu-card p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: rgba(253, 251, 247, 0.6);
+      }
+
+      /* --- THE VIP CONSULTATION FORM --- */
+      .consultation {
+        padding: 140px 5%;
+        background: radial-gradient(
+          circle at top right,
+          #1f1a10 0%,
+          var(--primary-black) 60%
+        );
+        display: flex;
+        justify-content: center;
+      }
+
+      .booking-box {
+        background: rgba(18, 18, 18, 0.7);
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(20px);
+        width: 100%;
+        max-width: 900px;
+        padding: 60px;
+        box-shadow: var(--shadow-premium);
+      }
+
+      .booking-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        grid-column: span 2;
+      }
+
+      .form-group label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--champagne-gold);
+        margin-bottom: 10px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px;
+        color: var(--soft-ivory);
+        font-family: "Poppins", sans-serif;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--champagne-gold);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      /* --- TESTIMONIALS SLIDER --- */
+      .testimonials {
+        padding: 140px 5%;
+        background-color: var(--luxury-dark);
+        text-align: center;
+      }
+
+      .testimonial-slider {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+        min-height: 250px;
+      }
+
+      .testimonial-slide {
+        display: none;
+        animation: fadeInBlur 0.8s ease forwards;
+      }
+
+      .testimonial-slide.active {
+        display: block;
+      }
+
+      .quote-icon {
+        font-size: 2.5rem;
+        color: var(--champagne-gold);
+        margin-bottom: 30px;
+        opacity: 0.3;
+      }
+
+      .testimonial-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        color: var(--soft-ivory);
+      }
+
+      .testimonial-author {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--champagne-gold);
+      }
+
+      .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+      }
+
+      .dot.active {
+        background: var(--champagne-gold);
+        transform: scale(1.5);
+      }
+
+      /* --- INSTAGRAM MAJESTIC GRID --- */
+      .instagram-section {
+        padding: 0;
+        background-color: var(--primary-black);
+      }
+
+      .insta-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .insta-item {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+      }
+
+      .insta-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1s ease;
+      }
+
+      .insta-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(11, 11, 11, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        transition: var(--transition-smooth);
+        color: var(--champagne-gold);
+        font-size: 1.5rem;
+      }
+
+      .insta-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .insta-item:hover .insta-overlay {
+        opacity: 1;
+      }
+
+      /* --- SHOPPING SLIDEOVER CART DRAWER --- */
+      .cart-drawer {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 450px;
+        height: 100%;
+        background: var(--primary-black);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+        z-index: 10000;
+        transition: var(--transition-smooth);
+        border-left: 1px solid var(--glass-border);
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .cart-drawer.open {
+        right: 0;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 20px;
+      }
+
+      .cart-header h3 {
+        font-size: 1.5rem;
+        font-weight: 400;
+      }
+
+      .close-cart {
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+      }
+
+      .close-cart:hover {
+        color: var(--champagne-gold);
+      }
+
+      .cart-items-container {
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .empty-cart-msg {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 50px;
+        font-size: 0.9rem;
+      }
+
+      .cart-item {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        align-items: center;
+      }
+
+      .cart-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .cart-item-info {
+        flex: 1;
+      }
+
+      .cart-item-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        margin-bottom: 5px;
+      }
+
+      .cart-item-price {
+        color: var(--champagne-gold);
+        font-size: 0.9rem;
+      }
+
+      .remove-item {
+        cursor: pointer;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.3);
+        transition: var(--transition-smooth);
+      }
+
+      .remove-item:hover {
+        color: #ff4a4a;
+      }
+
+      .cart-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 30px;
+      }
+
+      .cart-subtotal {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.1rem;
+        margin-bottom: 25px;
+      }
+
+      .cart-subtotal span:last-child {
+        color: var(--champagne-gold);
+        font-weight: 500;
+      }
+
+      /* --- THE MILLION-DOLLAR FOOTER --- */
+      .footer {
+        background: #070707;
+        padding: 100px 5% 40px;
+        border-top: 1px solid rgba(214, 175, 55, 0.1);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 50px;
+        margin-bottom: 60px;
+      }
+
+      .footer-logo-side h3 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        letter-spacing: 4px;
+      }
+
+      .footer-logo-side p {
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: rgba(253, 251, 247, 0.5);
+        margin-bottom: 25px;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 15px;
+      }
+
+      .footer-socials a {
+        width: 38px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--soft-ivory);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+      }
+
+      .footer-socials a:hover {
+        background: var(--champagne-gold);
+        color: var(--primary-black);
+        border-color: var(--champagne-gold);
+      }
+
+      .footer-column h4 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        color: var(--champagne-gold);
+        margin-bottom: 25px;
+        font-weight: 500;
+      }
+
+      .footer-column ul {
+        list-style: none;
+      }
+
+      .footer-column ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer-column ul li a {
+        color: rgba(253, 251, 247, 0.6);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: var(--transition-smooth);
+      }
+
+      .footer-column ul li a:hover {
+        color: var(--soft-ivory);
+        padding-left: 5px;
+      }
+
+      .newsletter-form {
+        display: flex;
+        position: relative;
+        margin-top: 15px;
+      }
+
+      .newsletter-form input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 50px 14px 16px;
+        color: var(--soft-ivory);
+        font-size: 0.85rem;
+      }
+
+      .newsletter-btn {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        background: transparent;
+        border: none;
+        color: var(--champagne-gold);
+        padding: 0 20px;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+      }
+
+      .newsletter-btn:hover {
+        color: var(--soft-ivory);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.03);
+        padding-top: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        color: rgba(253, 251, 247, 0.4);
+        letter-spacing: 1px;
+      }
+
+      .payment-methods {
+        display: flex;
+        gap: 15px;
+        font-size: 1.3rem;
+        opacity: 0.6;
+      }
+
+      /* --- TIMING & GENERIC KEYFRAMES --- */
+      @keyframes fadeInBlur {
+        0% {
+          opacity: 0;
+          filter: blur(10px);
+        }
+        100% {
+          opacity: 1;
+          filter: blur(0);
+        }
+      }
+
+      @keyframes progressWidth {
+        100% {
+          width: 100%;
+        }
+      }
+
+      /* --- RESPONSIVE DESIGN BREAKPOINTS --- */
+      @media (max-width: 1100px) {
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .categories-grid {
+          grid-template-columns: repeat(1, 1fr);
+        }
+        .category-card {
+          height: 350px;
+        }
+        .brand-story {
+          flex-direction: column;
+          text-align: center;
+        }
+        .story-img-frame {
+          width: 100%;
+        }
+        .edu-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        } /* Mobile implementation shortcut */
+        .menu-toggle {
+          display: block;
+        }
+        .hero h1 {
+          font-size: 2.8rem;
+        }
+        .section-title {
+          font-size: 2rem;
+        }
+        .booking-grid {
+          grid-template-columns: 1fr;
+        }
+        .form-group.full-width {
+          grid-column: span 1;
+        }
+        .booking-box {
+          padding: 30px 20px;
+        }
+        .insta-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .cart-drawer {
+          width: 100%;
+          right: -100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="loader">
+      <div class="loader-logo">LUMIÈRE</div>
+      <div class="loader-bar"><div class="loader-progress"></div></div>
+    </div>
+
+    <nav class="navbar">
+      <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+      <a href="#" class="nav-logo">LUMIÈRE<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#showcase">High Jewelry</a></li>
+        <li><a href="#brand-story">Our Maison</a></li>
+        <li><a href="#education">Diamond Craft</a></li>
+        <li><a href="#consultation">VIP Booking</a></li>
+      </ul>
+      <div class="nav-icons">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-heart"></i>
+        <i class="fa-solid fa-bag-shopping" id="cart-icon"
+          ><span class="cart-count">0</span></i
+        >
+      </div>
+    </nav>
+
+    <section class="hero">
+      <canvas id="particle-canvas"></canvas>
+      <img
+        class="hero-video-fallback"
+        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1920&q=80"
+        alt="Luxury Diamonds Backdrop"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="reveal">Timeless Diamonds.<br />Crafted for Eternity.</h1>
+        <p class="reveal">
+          Experience the world's finest hand-selected ethical diamonds. Sculpted
+          with ultimate precision for Haute Joaillerie connoisseurs.
+        </p>
+        <div class="hero-btns reveal">
+          <a href="#showcase" class="btn-luxury btn-gold">Shop Collection</a>
+          <a href="#consultation" class="btn-luxury btn-outline"
+            >Book Consultation</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section id="collections" class="categories">
+      <h2 class="section-title reveal">The Pillars of Elegance</h2>
+      <p class="section-subtitle reveal">Explore Legendary Craftsmanship</p>
+      <div class="categories-grid reveal">
+        <div class="category-card">
+          <img
+            class="category-img"
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80"
+            alt="Rings Collection"
+          />
+          <div class="category-overlay">
+            <h3>Engagement Rings</h3>
+            <span>Discover Eternal Grace &rarr;</span>
+          </div>
+        </div>
+        <div class="category-card">
+          <img
+            class="category-img"
+            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80"
+            alt="Necklaces Collection"
+          />
+          <div class="category-overlay">
+            <h3>High Jewelry Necklaces</h3>
+            <span>Discover Eternal Grace &rarr;</span>
+          </div>
+        </div>
+        <div class="category-card">
+          <img
+            class="category-img"
+            src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80"
+            alt="Luxury Watches Collection"
+          />
+          <div class="category-overlay">
+            <h3>The Timepieces Portfolio</h3>
+            <span>Discover Eternal Grace &rarr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase" class="showcase">
+      <h2 class="section-title reveal">The Iconic Masterpieces</h2>
+      <p class="section-subtitle reveal">Exquisite precision, rare fire</p>
+
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active" onclick="filterProducts('all')">
+          All Creations
+        </button>
+        <button class="filter-tab" onclick="filterProducts('rings')">
+          Rings
+        </button>
+        <button class="filter-tab" onclick="filterProducts('necklaces')">
+          Necklaces
+        </button>
+        <button class="filter-tab" onclick="filterProducts('earrings')">
+          Earrings
+        </button>
+      </div>
+
+      <div class="product-grid reveal">
+        <div class="product-card" data-category="rings">
+          <div class="product-image-container">
+            <span class="product-badge">Exclusive</span>
+            <img
+              class="product-img"
+              src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=500&q=80"
+              alt="The Aurelia Solitaire"
+            />
+            <div class="product-actions">
+              <button class="action-btn">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button
+                class="action-btn"
+                onclick="addToCart('The Aurelia Solitaire', 24500)"
+              >
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Solitaire Rings</div>
+            <h3 class="product-name">The Aurelia Solitaire</h3>
+            <div class="product-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <div class="product-price">$24,500</div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="necklaces">
+          <div class="product-image-container">
+            <img
+              class="product-img"
+              src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80"
+              alt="Lumière Cascade Choker"
+            />
+            <div class="product-actions">
+              <button class="action-btn">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button
+                class="action-btn"
+                onclick="addToCart('Lumière Cascade Choker', 89000)"
+              >
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">High Jewelry</div>
+            <h3 class="product-name">Lumière Cascade Choker</h3>
+            <div class="product-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <div class="product-price">$89,000</div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="earrings">
+          <div class="product-image-container">
+            <img
+              class="product-img"
+              src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=500&q=80"
+              alt="Elysian Diamond Drops"
+            />
+            <div class="product-actions">
+              <button class="action-btn">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button
+                class="action-btn"
+                onclick="addToCart('Elysian Diamond Drops', 15800)"
+              >
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Earrings</div>
+            <h3 class="product-name">Elysian Diamond Drops</h3>
+            <div class="product-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star-half-stroke"></i>
+            </div>
+            <div class="product-price">$15,800</div>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="rings">
+          <div class="product-image-container">
+            <span class="product-badge">Rare</span>
+            <img
+              class="product-img"
+              src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=500&q=80"
+              alt="The Marquise Infinite"
+            />
+            <div class="product-actions">
+              <button class="action-btn">
+                <i class="fa-regular fa-heart"></i>
+              </button>
+              <button
+                class="action-btn"
+                onclick="addToCart('The Marquise Infinite', 42000)"
+              >
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-cat">Bespoke Rings</div>
+            <h3 class="product-name">The Marquise Infinite</h3>
+            <div class="product-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i
+              ><i class="fa-solid fa-star"></i>
+            </div>
+            <div class="product-price">$42,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brand-story" class="brand-story">
+      <div class="story-img-frame reveal">
+        <img
+          class="story-img"
+          src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80"
+          alt="Artisan Sculpting Diamond"
+        />
+      </div>
+      <div class="story-content reveal">
+        <h2 class="brand-font">Heritage, Vision &amp; Infinite Fire</h2>
+        <p>
+          Founded on an uncompromising quest for purity, Maison Lumière has
+          spent generations transforming Earth's most breathtaking geological
+          wonders into timeless objects of devotion.
+        </p>
+        <p>
+          Every pristine crystal is responsibly and ethically traced through
+          strictly audited avenues across global reserves. Our award-winning
+          master artisans carefully configure, sculpt, and elevate individual
+          diamonds to unleash optimal chromatic reflection and eternal sparkle
+          profile.
+        </p>
+        <a href="#consultation" class="btn-luxury btn-gold"
+          >Explore Our Lineage</a
+        >
+      </div>
+    </section>
+
+    <section id="education" class="education">
+      <h2 class="section-title reveal">The Diamond Intelligence</h2>
+      <p class="section-subtitle reveal">Understanding the core 4Cs profile</p>
+      <div class="edu-grid reveal">
+        <div class="edu-card">
+          <div class="edu-icon-wrap"><i class="fa-solid fa-gem"></i></div>
+          <h3>Cut Symmetry</h3>
+          <p>
+            The standard architectural metrics that direct internal illumination
+            performance, bounce indices, and maximum internal multi-facet fire.
+          </p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon-wrap">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3>Clarity Grade</h3>
+          <p>
+            Evaluating microscopic natural structural birthmarks. Lumière
+            exclusively retains FL, IF, and flawless VVS-tiered raw extractions.
+          </p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon-wrap"><i class="fa-solid fa-droplet"></i></div>
+          <h3>Color Spectrum</h3>
+          <p>
+            The global evaluation tracking natural transparency. Our inventory
+            is strictly ring-fenced within pristine D, E, and F colorless
+            segments.
+          </p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-icon-wrap">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <h3>Carat Mass</h3>
+          <p>
+            The specialized global physical weight evaluation metric. Expertly
+            calculated balance scaling visually dominant physical volume
+            presentation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="consultation" class="consultation">
+      <div class="booking-box reveal">
+        <h2 class="section-title" style="margin-bottom: 10px">
+          Reserve Private Showroom Consultation
+        </h2>
+        <p
+          style="
+            text-align: center;
+            color: rgba(253, 251, 247, 0.6);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+          "
+        >
+          Indulge in an exclusive VIP private appraisal session handled by
+          high-end luxury specialists.
+        </p>
+
+        <form id="appointmentForm" onsubmit="handleBooking(event)">
+          <div class="booking-grid">
+            <div class="form-group">
+              <label>Full Nomenclature</label>
+              <input
+                type="text"
+                placeholder="e.g., Lady Victoria Stirling"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Digital Correspondence Email</label>
+              <input
+                type="email"
+                placeholder="e.g., victoria@stirlingestate.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Target Portfolio Interest</label>
+              <select>
+                <option>High Jewelry Engagement Customization</option>
+                <option>Private Collector Vault Preview</option>
+                <option>Bespoke Family Heirloom Refinement</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Salon Coordinates</label>
+              <select>
+                <option>Fifth Avenue Salon — New York City</option>
+                <option>Place Vendôme — Paris</option>
+                <option>Bond Street Atelier — London</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Preferred Calendar Date</label>
+              <input type="date" required />
+            </div>
+            <div class="form-group">
+              <label>Preferred Time Allocation Slot</label>
+              <select>
+                <option>Morning Session (10:00 AM — 12:30 PM)</option>
+                <option>Afternoon Atelier (02:00 PM — 04:30 PM)</option>
+                <option>
+                  Sunset Champagne Appraisal (06:00 PM — 08:00 PM)
+                </option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label
+                >Special Connoisseur Requests / Custom Fit Directives</label
+              >
+              <textarea
+                rows="4"
+                placeholder="Indicate unique parameters, dietary requests or specific stone classifications desired..."
+              ></textarea>
+            </div>
+          </div>
+          <div style="text-align: center; margin-top: 40px">
+            <button type="submit" class="btn-luxury btn-gold">
+              Request Royal Invitation
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="testimonial-slider">
+        <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+
+        <div class="testimonial-slide active">
+          <p class="testimonial-text">
+            "Lumière completely reimagined what an ultra-premium experience can
+            be. The custom high-jewelry design phase felt transcendent, and the
+            diamond brilliance is unparalleled."
+          </p>
+          <div class="testimonial-author">
+            Baroness Alexandra von Fürstenberg
+          </div>
+        </div>
+
+        <div class="testimonial-slide">
+          <p class="testimonial-text">
+            "Their selection process is pure art. Opening a Lumière box triggers
+            a visceral thrill. They hold premium masterworks that effortlessly
+            equal and surpass old world maisons."
+          </p>
+          <div class="testimonial-author">Julian Mercer QC</div>
+        </div>
+
+        <div class="slider-dots">
+          <div class="dot active" onclick="setSlide(0)"></div>
+          <div class="dot" onclick="setSlide(1)"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="instagram-section">
+      <div class="insta-grid">
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 1"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 2"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 3"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 4"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 5"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+        <div class="insta-item">
+          <img
+            src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=300&q=80"
+            alt="Insta Jewel 6"
+          />
+          <div class="insta-overlay">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-header">
+        <h3>Your Vault Portfolio</h3>
+        <div class="close-cart" id="closeCart">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+      <div class="cart-items-container" id="cartItems">
+        <p class="empty-cart-msg">The curation pipeline is currently vacant.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Subtotal Value</span>
+          <span id="cartSubtotal">$0</span>
+        </div>
+        <button
+          class="btn-luxury btn-gold"
+          style="width: 100%; text-align: center"
+          onclick="alert('Proceeding to luxury encrypted check-out pipeline.')"
+        >
+          Proceed to Safe Checkout
+        </button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-logo-side">
+          <h3 class="brand-font">LUMIÈRE</h3>
+          <p>
+            Sovereign architectural design. Hand-selected diamonds engineered
+            for optimal light refraction profiles and timeless emotional legacy.
+          </p>
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>The Curated Portfolios</h4>
+          <ul>
+            <li><a href="#">The Solitaire Ring Tier</a></li>
+            <li><a href="#">Haute Joaillerie Collars</a></li>
+            <li><a href="#">Bespoke Chronographs</a></li>
+            <li><a href="#">Red Carpet Archival Drops</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Connoisseur Services</h4>
+          <ul>
+            <li><a href="#">Lifetime White-Glove Care</a></li>
+            <li><a href="#">Private Insured Transportation</a></li>
+            <li><a href="#">GIA Gemological Verifications</a></li>
+            <li><a href="#">Corporate Heirloom Appraisals</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>The Lumière Gazette</h4>
+          <p
+            style="
+              font-size: 0.85rem;
+              color: rgba(253, 251, 247, 0.5);
+              margin-bottom: 15px;
+              line-height: 1.6;
+            "
+          >
+            Subscribe to private auction notifications and newly unveiled vault
+            accessions.
+          </p>
+          <form
+            class="newsletter-form"
+            onsubmit="event.preventDefault(); alert('Subscribed to the private portfolio circle.');"
+          >
+            <input
+              type="email"
+              placeholder="Your digital address..."
+              required
+            />
+            <button class="newsletter-btn" type="submit">
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Lumière High Jewelry S.A. All Sovereign Rights Reserved.
+        </div>
+        <div class="payment-methods">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-cc-amex"></i>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* 1. Preloader Execution */
+      window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        setTimeout(() => {
+          loader.style.opacity = "0";
+          setTimeout(() => {
+            loader.style.display = "none";
+          }, 1000);
+        }, 1800);
+      });
+
+      /* 2. Scroll Reveal Engine */
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealOnScroll = () => {
+        for (let i = 0; i < revealElements.length; i++) {
+          let windowHeight = window.innerHeight;
+          let elementTop = revealElements[i].getBoundingClientRect().top;
+          let elementVisible = 100;
+          if (elementTop < windowHeight - elementVisible) {
+            revealElements[i].classList.add("active");
+          }
+        }
+      };
+      window.addEventListener("scroll", revealOnScroll);
+      // Trigger once immediately to paint components in initial screen boundary view
+      setTimeout(revealOnScroll, 2000);
+
+      /* 3. Navbar Scrolling Dynamic Glass Overlay Morphing */
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          nav.classList.add("scrolled");
+        } else {
+          nav.classList.remove("scrolled");
+        }
+      });
+
+      /* 4. Luxury Floating Particles Engine (Hero Backdrop) */
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+      let particleArray = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedX = Math.random() * 0.4 - 0.2;
+          this.speedY = Math.random() * -0.5 - 0.1;
+          this.brightness = Math.random();
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          if (this.y < 0) {
+            this.y = canvas.height;
+            this.x = Math.random() * canvas.width;
+          }
+          // Periodic sparkling shift
+          this.brightness += Math.random() * 0.1 - 0.05;
+          if (this.brightness > 1) this.brightness = 1;
+          if (this.brightness < 0.2) this.brightness = 0.2;
+        }
+        draw() {
+          ctx.fillStyle = `rgba(214, 175, 55, ${this.brightness})`;
+          ctx.shadowBlur = this.size * 4;
+          ctx.shadowColor = "#D4AF37";
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        particleArray = [];
+        for (let i = 0; i < 65; i++) {
+          particleArray.push(new Particle());
+        }
+      }
+      initParticles();
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.shadowBlur = 0; // Reset blur context mapping before drawing iteration
+        for (let i = 0; i < particleArray.length; i++) {
+          particleArray[i].update();
+          particleArray[i].draw();
+        }
+        requestAnimationFrame(animateParticles);
+      }
+      animateParticles();
+
+      /* 5. Showcase Multi-Category Interactive Product Filtering */
+      function filterProducts(category) {
+        const cards = document.querySelectorAll(".product-card");
+        const tabs = document.querySelectorAll(".filter-tab");
+
+        tabs.forEach((tab) => tab.classList.remove("active"));
+        event.target.classList.add("active");
+
+        cards.forEach((card) => {
+          if (
+            category === "all" ||
+            card.getAttribute("data-category") === category
+          ) {
+            card.style.display = "block";
+            setTimeout(() => {
+              card.style.opacity = "1";
+              card.style.transform = "scale(1)";
+            }, 50);
+          } else {
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.95)";
+            setTimeout(() => {
+              card.style.display = "none";
+            }, 400);
+          }
+        });
+      }
+
+      /* 6. High-End Micro eCommerce Shopping Engine Logic */
+      let vaultCart = [];
+      const cartDrawer = document.getElementById("cartDrawer");
+      const cartIcon = document.getElementById("cart-icon");
+      const closeCart = document.getElementById("closeCart");
+      const cartItemsContainer = document.getElementById("cartItems");
+      const cartSubtotalElement = document.getElementById("cartSubtotal");
+      const cartCountDisplay = document.querySelector(".cart-count");
+
+      cartIcon.addEventListener("click", () =>
+        cartDrawer.classList.add("open")
+      );
+      closeCart.addEventListener("click", () =>
+        cartDrawer.classList.remove("open")
+      );
+
+      function addToCart(name, price) {
+        vaultCart.push({ name, price });
+        updateCartUI();
+        cartDrawer.classList.add("open");
+      }
+
+      function removeCartItem(index) {
+        vaultCart.splice(index, 1);
+        updateCartUI();
+      }
+
+      function updateCartUI() {
+        cartCountDisplay.textContent = vaultCart.length;
+        if (vaultCart.length === 0) {
+          cartItemsContainer.innerHTML =
+            '<p class="empty-cart-msg">The curation pipeline is currently vacant.</p>';
+          cartSubtotalElement.textContent = "$0";
+          return;
+        }
+
+        cartItemsContainer.innerHTML = "";
+        let subtotal = 0;
+
+        vaultCart.forEach((item, index) => {
+          subtotal += item.price;
+          const element = document.createElement("div");
+          element.classList.add("cart-item");
+          element.innerHTML = `
+                    <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=100&q=80" alt="Jewel">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">$${item.price.toLocaleString()}</div>
+                    </div>
+                    <div class="remove-item" onclick="removeCartItem(${index})"><i class="fa-solid fa-trash-can"></i></div>
+                `;
+          cartItemsContainer.appendChild(element);
+        });
+
+        cartSubtotalElement.textContent = `$${subtotal.toLocaleString()}`;
+      }
+
+      /* 7. Testimonials Review Carousel Engine */
+      let activeSlideIndex = 0;
+      const slides = document.querySelectorAll(".testimonial-slide");
+      const dots = document.querySelectorAll(".dot");
+
+      function setSlide(index) {
+        slides[activeSlideIndex].classList.remove("active");
+        dots[activeSlideIndex].classList.remove("active");
+        activeSlideIndex = index;
+        slides[activeSlideIndex].classList.add("active");
+        dots[activeSlideIndex].classList.add("active");
+      }
+
+      /* 8. VIP Appointment Submission Interception */
+      function handleBooking(e) {
+        e.preventDefault();
+        alert(
+          "Invitation Request Authorized. A Lumière Private Client Relation Ambassador will contact your office via secure protocols within 3 hours."
+        );
+        document.getElementById("appointmentForm").reset();
+      }
+    </script>
+  </body>
+</html>
